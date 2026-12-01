@@ -13,6 +13,12 @@ const authRouter = express.Router();
 authRouter.post("/register", authController.register)
 
 
+/**
+ @route /api/auth/get-me
+ @name getme
+ @access private
+ */
+authRouter.get("/get-me", authController.getMe);
 
 export default authRouter;
 

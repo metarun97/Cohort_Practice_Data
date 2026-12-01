@@ -13,16 +13,16 @@ export const register = async (req, res) => {
 
  const { username, email, password } = req.body;
 
- const isUserAlreadyExists = await userModel.findOne({
+ const isUserAlreadyRegistered = await userModel.findOne({
   $or: [
    { username },
    { email },
   ]
  })
 
- if (isUserAlreadyExists) {
-  return res.status(400).json({
-   message: "User already Exists!",
+ if (isUserAlreadyRegistered) {
+  return res.status(409).json({
+   message: "Username and Email already exists!",
   })
  }
 
@@ -37,7 +37,7 @@ export const register = async (req, res) => {
   })
 
 
-  const token = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: "2d" });
+  const accessToken = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: "15m" });
 
   res.status(201).json({
    message: "User registered Successfully!",
@@ -45,10 +45,9 @@ export const register = async (req, res) => {
     id: user._id,
     username: user.username,
     email: user.email,
-    token,
+    accessToken,
    }
   })
-
 
  } catch (error) {
   console.error(error);
@@ -57,4 +56,39 @@ export const register = async (req, res) => {
    message: "Internal server error in Register a user!",
   })
  }
+}
+
+
+/**
+ @name get-me
+ @description get the current user which's token is you sharing
+ @access private
+ */
+
+export const getMe = async (req, res) => {
+
+ const token = req.headers.authorization?.split(" ")[1]
+
+ if (!token) {
+  return res.status(404).json({
+   message: "Token not found!",
+  })
+ }
+
+ const decoded = jwt.verify(token, config.JWT_SECRET);
+ // console.log(decoded);
+
+ const user = await userModel.findById(decoded.id);
+
+
+ res.status(200).json({
+  message: "User fetched Successfully!",
+  user: {
+   id: user._id,
+   username: user.username,
+   email: user.email,
+  }
+ })
+
+
 }
