@@ -67,15 +67,15 @@ export const register = async (req, res) => {
 
 export const getMe = async (req, res) => {
 
- const token = req.headers.authorization?.split(" ")[1]
+ const accessToken = req.headers.authorization?.split(" ")[1]
 
- if (!token) {
+ if (!accessToken) {
   return res.status(404).json({
    message: "Token not found!",
   })
  }
 
- const decoded = jwt.verify(token, config.JWT_SECRET);
+ const decoded = jwt.verify(accessToken, config.JWT_SECRET);
  // console.log(decoded);
 
  const user = await userModel.findById(decoded.id);
