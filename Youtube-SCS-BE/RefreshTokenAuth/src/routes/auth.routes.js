@@ -28,6 +28,12 @@ authRouter.get("/get-me", authController.getMe);
  */
 authRouter.get("/refresh-token", authController.refreshToken);
 
+/**
+ @route /api/auth/logout
+ @name logout
+ @access private
+ */
+authRouter.get("/logout", authController.logout);
 export default authRouter;
 
 
