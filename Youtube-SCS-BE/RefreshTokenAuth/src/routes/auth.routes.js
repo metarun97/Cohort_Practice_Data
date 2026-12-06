@@ -34,6 +34,7 @@ authRouter.get("/refresh-token", authController.refreshToken);
  @access private
  */
 authRouter.get("/logout", authController.logout);
+
 export default authRouter;
 
 

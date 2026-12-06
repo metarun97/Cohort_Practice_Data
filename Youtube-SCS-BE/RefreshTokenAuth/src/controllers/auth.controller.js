@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 import config from "../config/config.js";
 import sessionModel from "../models/session.model.js";
 
+
 /**
  @name register
  @description register a new user accept username,email & password in req.body
@@ -13,6 +14,7 @@ export const register = async (req, res) => {
 
  const { username, email, password } = req.body;
 
+ // Check if user already present in database⬇️
  const isUserAlreadyRegistered = await userModel.findOne({
   $or: [
    { username },
@@ -26,20 +28,24 @@ export const register = async (req, res) => {
   })
  }
 
+ // Make password hash in format⬇️
  const hash = crypto.createHash("sha256").update(password).digest("hex");
 
  try {
-
+  // Creating a new user for registeration⬇️
   const user = await userModel.create({
    username,
    email,
    password: hash,
   })
 
+  // Create refreshToken here⬇️
   const refreshToken = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: "7d" });
 
+  // Create refreshToken as hash format here⬇️
   const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
 
+  // Creating a session for a device⬇️
   const session = await sessionModel.create({
    user: user._id,
    refreshTokenHash,
@@ -47,9 +53,10 @@ export const register = async (req, res) => {
    userAgent: req.headers["user-agent"],
   })
 
-
+  // Create accessToken here⬇️
   const accessToken = jwt.sign({ id: user._id, sessionId: session._id }, config.JWT_SECRET, { expiresIn: "15m" });
 
+  // Save refreshToken in the cookies⬇️
   res.cookie("refreshToken", refreshToken, {
    httpOnly: true,
    secure: true,
@@ -57,6 +64,7 @@ export const register = async (req, res) => {
    maxAge: 7 * 24 * 60 * 60 * 1000,        // 7 days
   })
 
+  // Final response⬇️
   res.status(201).json({
    message: "User registered Successfully!",
    user: {
@@ -118,6 +126,7 @@ export const getMe = async (req, res) => {
  */
 export const refreshToken = async (req, res) => {
 
+ // Check to find refreshToken in cookies⬇️
  const refreshToken = req.cookies?.refreshToken;
 
  if (!refreshToken) {
@@ -126,7 +135,23 @@ export const refreshToken = async (req, res) => {
   })
  }
 
+ // Verify user with refreshToken⬇️
  const decoded = jwt.verify(refreshToken, config.JWT_SECRET);
+
+  // Make refreshToken hash in format⬇️
+ const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
+
+   // Find session in database by refreshTokenHash and revoked:false value⬇️
+ const session = await sessionModel.findOne({
+  refreshTokenHash,
+  revoked: false,
+ })
+
+ if (!session) {
+  return res.status(401).json({
+   message: "Invalid Refresh Token!",
+  })
+ }
 
  const accessToken = jwt.sign({ id: decoded.id }, config.JWT_SECRET, { expiresIn: "15m" })
 
@@ -146,14 +171,48 @@ export const refreshToken = async (req, res) => {
 }
 
 
-
 /**
  @name logout
  @description logout a user
  @access private
  */
-
 export const logout = async (req, res) => {
 
+ // Check to find refreshToken in cokkies⬇️
+ const refreshToken = req.cookies?.refreshToken;
+
+ if (!refreshToken) {
+  return res.status(400).json({
+   message: "Refresh token not found!",
+  })
+ }
+
+ // Make refreshToken in hash format⬇️
+ const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
+
+ // Find the sessionbased on refreshTokenHash and revoked:true value⬇️
+ const session = await sessionModel.findOne({
+  refreshTokenHash,
+  revoked: false
+ })
+
+ // If session not found then don't be update⬇️
+ if (!session) {
+  return res.status(400).json({
+   message: "Session not found!",
+  })
+ }
+
+ // If session found then update it's revoked value⬇️
+ session.revoked = true;
+ await session.save();
+
+ // Clear refreshToken from cookies⬇️
+ res.clearCookie(refreshToken);
+
+ // Final response⬇️
+ res.status(200).json({
+  message: "User logout Successfully!",
+ })
 
 }
