@@ -10,8 +10,15 @@ const authRouter = express.Router();
  @name register
  @access public
  */
-authRouter.post("/register", authController.register)
+authRouter.post("/register", authController.register);
 
+
+/**
+ @route /api/auth/login
+ @name login
+ @access public
+ */
+// authRouter.post("/login", authController.login);
 
 /**
  @route /api/auth/get-me
@@ -34,6 +41,13 @@ authRouter.get("/refresh-token", authController.refreshToken);
  @access private
  */
 authRouter.get("/logout", authController.logout);
+
+/**
+ @route /api/auth/logout-all
+ @name logoutAll
+ @access private
+ */
+authRouter.get("/logout-all", authController.logoutAll)
 
 export default authRouter;
 

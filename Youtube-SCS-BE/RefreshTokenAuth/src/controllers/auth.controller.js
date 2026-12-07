@@ -84,6 +84,50 @@ export const register = async (req, res) => {
  }
 }
 
+/**
+ @name login
+ @description accept email and password in req.body
+ @access public
+ */
+// const login = async (req, res) => {
+
+//  const { email, password } = req.body;
+
+//  const user = await userModel.findOne({ email });
+
+//  if (!user) {
+//   return res.status(401).json({
+//    message: "Invalid Email or Password!",
+//   })
+//  }
+
+//  const hashedPassword = crypto.createHash("sha256").update(password).digest("hex");
+
+//  const isPasswordValid = hashedPassword === user.password;
+
+//  if (!isPasswordValid) {
+//   return res.status(401).json({
+//    message: "Invalid Email or Password!",
+//   })
+//  }
+
+//  const refreshToken = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: "7d" });
+
+//  const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
+
+//  const session = await sessionModel.create({
+//   user: user._id,
+//   refreshTokenHash,
+//   ip: req.id,
+//   userAgent: req.headers["user-agent"],
+//  })
+
+//  const accessToken = jwt.sign()
+
+
+
+
+// }
 
 /**
  @name get-me
@@ -138,10 +182,10 @@ export const refreshToken = async (req, res) => {
  // Verify user with refreshToken⬇️
  const decoded = jwt.verify(refreshToken, config.JWT_SECRET);
 
-  // Make refreshToken hash in format⬇️
+ // Make refreshToken hash in format⬇️
  const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
 
-   // Find session in database by refreshTokenHash and revoked:false value⬇️
+ // Find session in database by refreshTokenHash and revoked:false value⬇️
  const session = await sessionModel.findOne({
   refreshTokenHash,
   revoked: false,
@@ -153,16 +197,28 @@ export const refreshToken = async (req, res) => {
   })
  }
 
+ // Create accessToken based on decoded verified user⬇️
  const accessToken = jwt.sign({ id: decoded.id }, config.JWT_SECRET, { expiresIn: "15m" })
 
+ // Create newRefreshToken here⬇️
  const newRefreshToken = jwt.sign({ id: decoded.id }, config.JWT_SECRET, { expiresIn: "7d" })
 
+ // Create newRefreshToken as hash format here and save new value of refreshTokenHash if it is found⬇️
+ const newRefreshTokenHash = crypto.createHash("sha256").update(newRefreshToken).digest("hex");
+
+ // Now update refreshTokenHash value by newRefreshTokenHash and save the session⬇️
+ session.refreshTokenHash = newRefreshTokenHash;
+ await session.save();
+
+ // Save new refreshToken value in cookie⬇️
  res.cookie("refreshToken", newRefreshToken, {
   httpOnly: true,
   secure: true,
   sameSite: "strict",
   maxAge: 7 * 24 * 60 * 60 * 1000  // 7 days
  })
+
+ // final response⬇️
 
  res.status(200).json({
   message: "Access token refreshed Successfully!",
@@ -208,11 +264,45 @@ export const logout = async (req, res) => {
  await session.save();
 
  // Clear refreshToken from cookies⬇️
- res.clearCookie(refreshToken);
+ res.clearCookie('refreshToken');
 
  // Final response⬇️
  res.status(200).json({
   message: "User logout Successfully!",
+ })
+
+}
+
+
+/**
+ @name logoutAll
+ @description logout to al devices
+ @access private
+ */
+export const logoutAll = async (req, res) => {
+
+ const refreshToken = req.cookies?.refreshToken;
+
+ if (!refreshToken) {
+  return res.status(400).json({
+   message: "Refresh token not found!",
+  })
+ }
+
+ const decoded = jwt.verify(refreshToken, config.JWT_SECRET);
+
+ await sessionModel.updateMany({
+  user: decoded.id,
+  revoked: false
+ }, {
+  revoked: true,
+ })
+
+
+ res.clearCookie("refreshToken");
+
+ res.status(200).json({
+  message: "User logout from all devices Successfully!",
  })
 
 }
