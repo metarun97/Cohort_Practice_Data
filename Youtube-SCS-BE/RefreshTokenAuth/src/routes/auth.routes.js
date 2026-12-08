@@ -18,7 +18,7 @@ authRouter.post("/register", authController.register);
  @name login
  @access public
  */
-// authRouter.post("/login", authController.login);
+authRouter.post("/login", authController.login);
 
 /**
  @route /api/auth/get-me

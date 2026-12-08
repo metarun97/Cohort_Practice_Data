@@ -89,45 +89,7 @@ export const register = async (req, res) => {
  @description accept email and password in req.body
  @access public
  */
-// const login = async (req, res) => {
-
-//  const { email, password } = req.body;
-
-//  const user = await userModel.findOne({ email });
-
-//  if (!user) {
-//   return res.status(401).json({
-//    message: "Invalid Email or Password!",
-//   })
-//  }
-
-//  const hashedPassword = crypto.createHash("sha256").update(password).digest("hex");
-
-//  const isPasswordValid = hashedPassword === user.password;
-
-//  if (!isPasswordValid) {
-//   return res.status(401).json({
-//    message: "Invalid Email or Password!",
-//   })
-//  }
-
-//  const refreshToken = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: "7d" });
-
-//  const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
-
-//  const session = await sessionModel.create({
-//   user: user._id,
-//   refreshTokenHash,
-//   ip: req.id,
-//   userAgent: req.headers["user-agent"],
-//  })
-
-//  const accessToken = jwt.sign()
-
-
-
-
-// }
+export const login = async (req, res) => { };
 
 /**
  @name get-me
