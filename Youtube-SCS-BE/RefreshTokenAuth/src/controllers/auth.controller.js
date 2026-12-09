@@ -89,7 +89,31 @@ export const register = async (req, res) => {
  @description accept email and password in req.body
  @access public
  */
-export const login = async (req, res) => { };
+export const login = async (req, res) => {
+
+ const { email, password } = req.body;
+
+ const user = await userModel.findOne({ email });
+
+ if (!user) {
+  return res.status(401).json({
+   message: "Invalid Email or Password!",
+  })
+ }
+
+ const hashedPassword = crypto.createHash("sha256").update(password).digest("hex");
+
+ const isPasswordValid = hashedPassword === user.password;
+
+ if (!isPasswordValid) {
+  return res.status(401).json({
+   message: "Invalid Email or Password!",
+  })
+ };
+
+
+}
+
 
 /**
  @name get-me
