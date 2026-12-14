@@ -6,6 +6,7 @@ const App = () => {
 
   const [todos, setTodos] = useState([]);
   const [todo, setTodo] = useState('');
+  const [showFinished, setShowFinished] = useState(true);
 
   useEffect(() => {
     let todoString = localStorage.getItem("todos");
@@ -68,15 +69,16 @@ const App = () => {
         <div className="addTodo">
           <h2 className="font-semibold text-xl">Add Todo</h2>
           <input onChange={(e) => setTodo(e.target.value)} value={todo} className="px-3 py-1 w-80 outline-none border-2 border-violet-200 rounded-md bg-white" type="text" />
-          <button onClick={handleAdd} className="px-3 py-1.5 rounded-md m-2 text-sm bg-violet-800 hover:bg-violet-950 text-white font-semibold cursor-pointer">Add</button>
+          <button onClick={handleAdd} disabled={todo.length <= 3} className="px-3 py-1.5 disabled:bg-violet-700 rounded-md m-2 text-sm  bg-violet-800 hover:bg-violet-950 text-white font-semibold cursor-pointer">Add</button>
         </div>
+        <input type="checkbox" checked={showFinished} /> Show finished
         <h2 className="font-semibold text-xl">Your Todos</h2>
         <div className="todos flex flex-col gap-2.5">
           {todos.length === 0 && <div>No Todos to display</div>}
           {todos.map(item => {
             return <div key={item.id} className="todo w-80 flex items-center justify-between">
               <div className="flex gap-2">
-                <input className="cursor-pointer" onChange={handleCheckbox} type="checkbox" name={item.id} value={item.isCompleted} id="" />
+                <input className="cursor-pointer" onChange={handleCheckbox} type="checkbox" name={item.id} checked={item.isCompleted} id="" />
                 <div className={item.isCompleted ? "line-through" : ""}>{item.todo}</div>
               </div>
               <div className="buttons flex gap-1.5">

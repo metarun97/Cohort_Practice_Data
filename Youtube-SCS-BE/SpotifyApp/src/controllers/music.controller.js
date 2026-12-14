@@ -87,7 +87,7 @@ const getAllMusics = async (req, res) => {
  try {
 
   const musics = await musicModel.find()
-   .limit()
+   .limit(20)
    .skip(1)
    .populate("artist", "username email");
 

@@ -91,28 +91,65 @@ export const register = async (req, res) => {
  */
 export const login = async (req, res) => {
 
- const { email, password } = req.body;
+ try {
+  const { email, password } = req.body;
 
- const user = await userModel.findOne({ email });
+  const user = await userModel.findOne({ email });
 
- if (!user) {
-  return res.status(401).json({
-   message: "Invalid Email or Password!",
+  if (!user) {
+   return res.status(401).json({
+    message: "Invalid Email or Password!",
+   })
+  }
+
+  const hashedPassword = crypto.createHash("sha256").update(password).digest("hex");
+
+  const isPasswordValid = hashedPassword === user.password;
+
+  if (!isPasswordValid) {
+   return res.status(401).json({
+    message: "Invalid Email or Password!",
+   })
+  };
+
+
+  const refreshToken = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: "7d" });
+
+  const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
+
+  const session = await sessionModel.create({
+   user: user.id,
+   refreshTokenHash,
+   ip: req.ip,
+   userAgent: req.headers["user-agent"],
+  })
+
+
+  const accessToken = jwt.sign({ id: user._id, session: session._id }, config.JWT_SECRET, { expiresIn: "15m" });
+
+  res.cookie("refreshToken", refreshToken, {
+   httpOnly: true,
+   secure: true,
+   sameSite: "strict",
+   maxAage: 7 * 24 * 60 * 60 * 1000,    // 7 days
+  })
+
+  res.status(200).json({
+   message: "Logged in uccessfully!",
+   user: {
+    username: user.username,
+    email: user.email,
+   },
+   accessToken,
+  })
+ } catch (error) {
+  console.error(error);
+
+  res.status(500).json({
+   message: "Internal server error in Login!",
   })
  }
-
- const hashedPassword = crypto.createHash("sha256").update(password).digest("hex");
-
- const isPasswordValid = hashedPassword === user.password;
-
- if (!isPasswordValid) {
-  return res.status(401).json({
-   message: "Invalid Email or Password!",
-  })
- };
-
-
-}
+};
 
 
 /**
