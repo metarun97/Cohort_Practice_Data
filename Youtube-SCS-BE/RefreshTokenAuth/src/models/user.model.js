@@ -18,10 +18,15 @@ const userSchema = new mongoose.Schema({
   type: String,
   required: [true, "password is required"],
  },
+
+ verified: {
+  type: Boolean,
+  default: false,
+ }
 }, { timestamps: true })
 
 
 /* Model created */
-const userModel = mongoose.model("user",userSchema);
+const userModel = mongoose.model("user", userSchema);
 
 export default userModel;
