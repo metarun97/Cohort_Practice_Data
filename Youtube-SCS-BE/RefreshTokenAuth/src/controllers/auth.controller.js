@@ -3,7 +3,7 @@ import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import config from "../config/config.js";
 import sessionModel from "../models/session.model.js";
-
+import sendEmail from "../services/email.service.js";
 
 /**
  @name register
@@ -39,30 +39,8 @@ export const register = async (req, res) => {
    password: hash,
   })
 
-  // Create refreshToken here⬇️
-  const refreshToken = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: "7d" });
 
-  // Create refreshToken as hash format here⬇️
-  const refreshTokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex");
-
-  // Creating a session for a device⬇️
-  const session = await sessionModel.create({
-   user: user._id,
-   refreshTokenHash,
-   ip: req.ip,
-   userAgent: req.headers["user-agent"],
-  })
-
-  // Create accessToken here⬇️
-  const accessToken = jwt.sign({ id: user._id, sessionId: session._id }, config.JWT_SECRET, { expiresIn: "15m" });
-
-  // Save refreshToken in the cookies⬇️
-  res.cookie("refreshToken", refreshToken, {
-   httpOnly: true,
-   secure: true,
-   sameSite: "strict",
-   maxAge: 7 * 24 * 60 * 60 * 1000,        // 7 days
-  })
+  await sendEmail(email);
 
   // Final response⬇️
   res.status(201).json({
@@ -71,7 +49,7 @@ export const register = async (req, res) => {
     id: user._id,
     username: user.username,
     email: user.email,
-    accessToken,
+    verified: user.verified,
    }
   })
 
