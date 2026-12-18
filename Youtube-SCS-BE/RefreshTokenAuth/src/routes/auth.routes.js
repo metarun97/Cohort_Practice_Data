@@ -42,12 +42,21 @@ authRouter.get("/refresh-token", authController.refreshToken);
  */
 authRouter.get("/logout", authController.logout);
 
+
 /**
  @route /api/auth/logout-all
  @name logoutAll
  @access private
  */
 authRouter.get("/logout-all", authController.logoutAll)
+
+
+/**
+ @route /api/auth/verify-email
+ @name verifyEmail
+ @access private
+ */
+authRouter.get("/verify-email",authController.verifyEmail);
 
 export default authRouter;
 

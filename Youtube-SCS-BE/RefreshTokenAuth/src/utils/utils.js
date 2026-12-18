@@ -31,14 +31,14 @@ export function getOtpHtml(otp) {
             font-weight: bold;
             color: #333;
            }
-             < /style>
+             </style>
 </head>
 <body>
-    < class="container">
+    <class="container">
 
         <h2>OTP Verification</h2>
         <p>Your OTP for verification is:</p>
-        <p classs="otp">${otp}</p>
+        <p class="otp">${otp}</p>
         <p>Please use this OTP to complete your verification process. This OTP is valid for a limited time.</p>
         <p>If you did not request this, please ignore this email.</p>
     </div>

@@ -4,6 +4,9 @@ import jwt from "jsonwebtoken";
 import config from "../config/config.js";
 import sessionModel from "../models/session.model.js";
 import sendEmail from "../services/email.service.js";
+import { generateOtp, getOtpHtml } from '../utils/utils.js';
+import otpModel from "../models/otp.model.js";
+
 
 /**
  @name register
@@ -40,7 +43,19 @@ export const register = async (req, res) => {
   })
 
 
-  await sendEmail(email);
+  const otp = generateOtp();
+  const html = getOtpHtml(otp);
+
+  const otpHash = crypto.createHash("sha256").update(otp).digest("hex");
+
+  await otpModel.create({
+   email,
+   user: user._id,
+   otpHash,
+  })
+
+  await sendEmail(email, "OTP Verification", `Your OTP is ${otp}`, html);
+
 
   // Final response⬇️
   res.status(201).json({
@@ -77,6 +92,12 @@ export const login = async (req, res) => {
   if (!user) {
    return res.status(401).json({
     message: "Invalid Email or Password!",
+   })
+  }
+
+  if (!user.verified) {
+   return res.status(401).json({
+    message: "Email not verified!",
    })
   }
 
@@ -306,4 +327,45 @@ export const logoutAll = async (req, res) => {
   message: "User logout from all devices Successfully!",
  })
 
+}
+
+
+/**
+ @name verifyEmail
+ @description verify email for access server
+ @access private
+ */
+export const verifyEmail = async (req, res) => {
+
+ const { email, otp } = req.body;
+
+ const otpHash = crypto.createHash("sha256").update(otp).digest("hex");
+
+ const otpDoc = await otpModel.findOne({
+  email,
+  otpHash,
+ })
+
+ if (!otpDoc) {
+  return res.status(400).json({
+   message: "OTP not found!",
+  })
+ }
+
+ const user = await userModel.findByIdAndUpdate(otpDoc.user, {
+  verified: true,
+ })
+
+ await otpModel.deleteMany({
+  user: otpDoc.user,
+ })
+
+ res.status(200).json({
+  message: "User verified Successfully!",
+  user: {
+   username: user.username,
+   email: user.email,
+   verified: user.verified,
+  }
+ })
 }

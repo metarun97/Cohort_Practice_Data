@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import config from "../config/config.js";
 
-
+/* Trasported created */
 const transporter = nodemailer.createTransport({
  service: "gmail",
  auth: {
@@ -14,7 +14,7 @@ const transporter = nodemailer.createTransport({
 });
 
 
-// Verify the connection configuration
+/* Verify the connection configuration */
 transporter.verify((error, success) => {
  if (error) {
   console.error('Error connecting to email server:', error);
@@ -23,7 +23,7 @@ transporter.verify((error, success) => {
  }
 });
 
-// Function to send email
+/*  Function to send email */
 const sendEmail = async (to, subject, text, html) => {
   try {
     const info = await transporter.sendMail({
