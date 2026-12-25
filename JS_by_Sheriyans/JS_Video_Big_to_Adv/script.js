@@ -24,7 +24,7 @@
 
 // console.log(a);
 
-//* let keyword:-
+//& let keyword:-
 
 // let a = 10;
 
@@ -34,7 +34,7 @@
 
 // console.log(a);
 
-//* const keyword:-
+//& const keyword:-
 
 // const a = 10;
 
@@ -65,3 +65,178 @@
 // }
 
 // console.log(a);   // a isn't defined
+
+//^ Datatypes in JS:-
+
+//& Premetive datatypes:-
+
+//*Numbers:-
+
+// let container = 25;
+// console.log(container);
+
+
+//*String:-
+
+// let container1 = "hello";
+// let container1a = 'hey';
+// let container1b = `watsp`;
+// console.log(container1);
+// console.log(container1a);
+// console.log(container1b);
+
+
+//*Boolean:-
+
+// let container2 = true;
+// let container2a = true;
+// console.log(container2);
+// console.log(container2a);
+
+
+//*Null:-
+
+// let container3 = null;
+// console.log(container3);
+
+
+//*Undefined:-
+
+// let container4 = undefined;
+// console.log(container4);
+
+
+//*Symbol:-
+
+// let container5 = Symbol(name);
+// console.log(container5);
+
+
+//*BigInt:-
+// let container6 = 213261312378n;
+// console.log(container6);
+
+
+//& Non-Premetive/Reference datatypes:-
+
+//* Arrays:-
+
+// const nums = [23, 45, 76, 81];
+// console.log(nums);
+
+
+//* Objects-
+
+// const student1 = {
+//  name: "Tarun",
+//  age: 29,
+//  city: "Bulandshahr",
+//  state: "UP",
+// }
+
+// console.log(student1.age);
+// console.log(student1.city);
+// console.log(student1.name);
+// console.log(student1.state);
+
+// const student2 = {
+//  name: "Manish",
+//  age: 27,
+//  city: "Ghaziabad",
+//  state: "UP",
+// }
+
+// let students = [student1, student2];
+// console.log(students);
+
+//& Update the refrences:-
+
+//* For objects:-
+
+// const student1 = {
+//  name: "Tarun",
+//  age: 29,
+//  city: "Bulandshahr",
+//  state: "UP",
+// }
+
+// console.log(student1);
+
+// student1.age = 31;
+
+// console.log(student1);
+
+//* For arrays:-
+
+// const fruits = ["apples", "bananas", "grapes", "oranges"];
+
+// fruits[2] = "berries";
+// console.log(fruits);
+
+
+//& Difference between Premetive and refrences datatypes is JS:-
+
+//* Objects:-
+
+// const user = {
+//  name: "Rohan",
+//  age: 25,
+//  address: "Indrapuri",
+// };
+
+
+// const employee = { ...user };
+
+// employee.name = "Karan";
+
+// console.log(user);
+// console.log(employee);
+
+//* Arrays:-
+
+// let arr = [true, "hey", 25, undefined];
+
+// let arr1 = [...arr];
+
+// arr1[1] = "hello";
+
+// console.log(arr1);
+// console.log(arr);
+
+
+//^ Operators in JS:-
+
+//& Arithmatic operators:-
+
+//* Addition and concatination:-
+
+// console.log(12 + 20);          // Yaha Addition hua h
+// console.log(21 + "23");        // Yaha concatination hua h
+
+//* Substraction:-
+
+// console.log(23-12);
+
+//* Multiplication:-
+// console.log(2*5);
+
+//* Devision:-
+// console.log(24/12);
+
+//* Substraction:-
+// console.log(25/12);            // 1 reminder bachega
+
+//* Power:-
+// console.log(5**2);
+
+//* Post increment:-
+
+// let a = 25;
+// a++;
+// console.log(a);
+
+//* Pre increment:-
+
+// let a = 25;
+// ++a;
+// console.log(a);
