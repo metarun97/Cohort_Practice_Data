@@ -240,3 +240,82 @@
 // let a = 25;
 // ++a;
 // console.log(a);
+
+
+//& Assignment operators:-
+
+// let a = 10;
+
+// a = a + 10;
+// a += 10;
+// console.log(a);
+
+//? Note -> Same as this all doint it'a behaviour.
+
+
+//& comparison operators:-
+
+//*  Value check operator:-
+// console.log(25 == "25");        // true
+
+//* More stricter (value + datatype) operator:-
+// console.log("22" === 22);      // false
+
+//* Comparison as not operator with value:-
+// console.log(25 != "25");       // false
+
+//* Comparison as not operator with (value and datatype):-
+// console.log(25 !== "25");      // true
+
+//* Greater than:-
+// console.log(25 > 10);         // true
+
+//* Less than:-
+// console.log(2 < 10);          // true
+
+//* Greater than equal to operator:-
+// console.log(10 >= 10);        // true
+
+//* Less than equal to operator:-
+// console.log(10 <= 15);        // true
+
+
+
+//& Logical operators:-
+
+//* && operator:-
+// console.log("hey" && "hello");  // inme dono chaiye hi chiaye
+
+//* || operator:-
+// console.log("hey" || "hello");  // inme se koi ek hi kaafi h jo chiaye
+
+//* ! operator:-
+// console.log(!true);             // true na ho means false ho
+
+// console.log(!false);            // false na ho means true ho
+
+//& Turnary operators:-
+
+// const a = 10;
+
+// const value = a > 10 ? `Greater then a ${a}` : `Less then a ${a}`;
+// console.log(value);
+
+
+//^ Functions in JS:-
+
+// function greet(){
+//  console.log("Good evening...");
+// }
+
+// greet();
+// greet();
+// greet();
+// greet();
+
+//& Parameters and arguments:-
+
+// function sum(a, b, c) {
+//  console.log(a + b + c);
+// }
+// sum(89, 56);   // NaN because it take c value undefined so give a proper value to the c variable
