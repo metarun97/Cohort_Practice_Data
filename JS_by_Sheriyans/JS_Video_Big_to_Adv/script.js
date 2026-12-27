@@ -319,3 +319,228 @@
 //  console.log(a + b + c);
 // }
 // sum(89, 56);   // NaN because it take c value undefined so give a proper value to the c variable
+
+//^ Types of function is JS:-
+
+//* Function expression:-
+// function abc() {
+// code...
+// }
+
+
+//* Function statement:-
+// const abc = function () {
+// code...
+// }
+
+//* Anonymous Function:-
+// function() {
+// code...
+// }
+
+//* Arrow/Fat Arrow function:-
+// const abc = () => {
+// code...
+// }
+
+
+//& Return in functions:-
+
+// function greet(age) {
+//  if (age > 18) {
+//   return 'You can vote.';
+//  } else {
+//   return "You can't vote";
+//  }
+// }
+
+// const res = greet(25);
+// console.log(res);
+
+
+//^ Loops in JS:-
+
+//*For loop:-
+
+// for (start; end / condition; change) {
+// code
+// }
+
+
+//* use as example:-
+
+//*  basic use:-
+// for (let i = 0; i < 10; i++) {
+//  console.log('hello');
+// }
+
+
+//* use on aaray:-
+// let friends = ["Manish", "Tarun", "Utkarsh", "Anuj", "Mohit"];
+// for (let i = 0; i < friends.length; i++) {
+//  console.log(friends[i]);
+// }
+
+//*While loop:-
+
+//? Syntax:-
+// initialization outside the loop
+
+// while (condition) {
+//  code
+//  change
+//  }
+
+
+//* use as example:-
+// let a = 0;
+
+// while (a < 10) {
+//   console.log(a);
+//   a++;
+//  }
+
+
+//*do While loop:-
+
+//? Syntax:-
+
+// initialization outside the loop
+// do {
+//  code
+//  change
+// } while (condition)
+
+
+//* use as example:-
+// let a = 11;
+// do {
+//  console.log(a);
+//  a++;
+// } while (a < 10)
+
+
+//& Break and continue:-
+
+//* Break in JS:-
+
+// for (let i = 0; i < 10; i++) {
+//  if (i === 5) {
+//   break;
+//  }
+//  console.log(i);
+// }
+
+// * Continue in JS:-
+
+// for (let i = 0; i < 10; i++) {
+//  if (i === 5) {
+//   continue;
+//  }
+//  console.log(i);
+// }
+
+
+//^ Higher order function:-
+
+//* With returning a function inside it:-
+// function hof() {
+//  return function () {
+// console.log("Function inside Higher order function")
+//  }
+// }
+
+// let hofRes = hof();
+// // console.log(hofRes);
+// hofRes();
+
+
+//* With passing a function as an argument inside it:-
+// function hof(cbf) {
+//  console.log(cbf);
+//  cbf();
+// }
+
+// hof(function () {
+//  console.log("Callback function")
+// })
+
+
+//& Rest operator:-
+
+// function abc(a, b, ...rest) {
+//  console.log(a, b, rest)
+// }
+// abc(12, 51, 20, 80, 74)
+
+
+//^ Some methods of aaray:-
+
+//* forEach method:-
+// const users = [
+//  { id: 1, name: "Rahul", age: 22, email: "rahul@gmail.com" },
+//  { id: 2, name: "Aman", age: 25, email: "aman@gmail.com" },
+//  { id: 3, name: "Priya", age: 21, email: "priya@gmail.com" },
+//  { id: 4, name: "Rohit", age: 28, email: "rohit@gmail.com" },
+//  { id: 5, name: "Sneha", age: 23, email: "sneha@gmail.com" },
+//  { id: 6, name: "Vikas", age: 26, email: "vikas@gmail.com" },
+//  { id: 7, name: "Neha", age: 24, email: "neha@gmail.com" },
+//  { id: 8, name: "Karan", age: 27, email: "karan@gmail.com" },
+//  { id: 9, name: "Anjali", age: 20, email: "anjali@gmail.com" },
+//  { id: 10, name: "Arjun", age: 29, email: "arjun@gmail.com" }
+// ];
+
+// users.forEach(user => {
+//  console.log(user.name, user.age, user.email);
+// })
+
+
+
+//* Map method:-
+// const users = [
+//  { id: 1, name: "Rahul", age: 22, email: "rahul@gmail.com" },
+//  { id: 2, name: "Aman", age: 25, email: "aman@gmail.com" },
+//  { id: 3, name: "Priya", age: 21, email: "priya@gmail.com" },
+//  { id: 4, name: "Rohit", age: 28, email: "rohit@gmail.com" },
+//  { id: 5, name: "Sneha", age: 23, email: "sneha@gmail.com" },
+//  { id: 6, name: "Vikas", age: 26, email: "vikas@gmail.com" },
+//  { id: 7, name: "Neha", age: 24, email: "neha@gmail.com" },
+//  { id: 8, name: "Karan", age: 27, email: "karan@gmail.com" },
+//  { id: 9, name: "Anjali", age: 20, email: "anjali@gmail.com" },
+//  { id: 10, name: "Arjun", age: 29, email: "arjun@gmail.com" }
+// ];
+
+// const resUsers = users.map(user,index => {
+//  return user.name;
+// })
+
+// console.log(resUsers);
+
+//* filter method:-
+// const users = [
+//  { id: 1, name: "Rahul", age: 22, email: "rahul@gmail.com" },
+//  { id: 2, name: "Aman", age: 25, email: "aman@gmail.com" },
+//  { id: 3, name: "Priya", age: 21, email: "priya@gmail.com" },
+//  { id: 4, name: "Rohit", age: 28, email: "rohit@gmail.com" },
+//  { id: 5, name: "Sneha", age: 23, email: "sneha@gmail.com" },
+//  { id: 6, name: "Vikas", age: 26, email: "vikas@gmail.com" },
+//  { id: 7, name: "Neha", age: 24, email: "neha@gmail.com" },
+//  { id: 8, name: "Karan", age: 27, email: "karan@gmail.com" },
+//  { id: 9, name: "Anjali", age: 20, email: "anjali@gmail.com" },
+//  { id: 10, name: "Arjun", age: 29, email: "arjun@gmail.com" }
+// ];
+
+// const resUsers = users.filter(user => {
+//  return user.name === "Rohit";
+// })
+
+// console.log(resUsers);
+
+//* reduce method:-
+
+// const nums = [24, 51, 87, 96, 75, 24, 36, 78];
+
+// const res = nums.reduce((acc, val) => {
+//  return acc + val
+// }, 0)
+// console.log(res);
