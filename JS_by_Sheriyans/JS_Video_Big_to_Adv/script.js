@@ -544,3 +544,34 @@
 //  return acc + val
 // }, 0)
 // console.log(res);
+
+
+//^ Closures in JS:-
+
+// function outer() {
+//  let a = 10;
+//  return function () {
+//   console.log(a);
+//  }
+// }
+
+// let res = outer();
+// res();
+
+
+//^ Asynchronous JS:-
+
+// console.log("hey");
+
+// let a = 90;
+
+// setTimeout(() => {
+//  console.log("hello");       // Ye code 5 seconds baad console le dikhega
+// }, 5000);
+
+// console.log(a);
+
+// function abc(){
+//  console.log("byy");
+// }
+// abc();
